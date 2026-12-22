@@ -7,7 +7,7 @@ for spec in "$RPMBUILDER_SRC"/*.spec; do
 	rpmbuild -ba \
 		--define "_sourcedir $RPMBUILDER_SRC" \
 		--define "_rpmdir $RPMBUILDER_OUT" \
-		--undefine "debug_package" \
+		--define "debug_package %{nil}" \
 		--undefine "_disable_source_fetch" \
 		"$spec"
 done
