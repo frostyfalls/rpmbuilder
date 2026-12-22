@@ -5,6 +5,7 @@ set -eu
 for spec in "$RPMBUILDER_SRC"/*.spec; do
 	dnf -y builddep --spec "$spec"
 	rpmbuild -ba \
+		--target "${RPMBUILDER_ARCH:-$(uname -m)}" \
 		--define "_sourcedir $RPMBUILDER_SRC" \
 		--define "_rpmdir $RPMBUILDER_OUT" \
 		--define "debug_package %{nil}" \
